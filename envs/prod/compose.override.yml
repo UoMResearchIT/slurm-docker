@@ -1,0 +1,21 @@
+services:
+    lldap:
+        environment:
+            - LLDAP_SMTP_OPTIONS__ENABLE_PASSWORD_RESET=true
+            - LLDAP_SMTP_OPTIONS__SERVER=rse-sentry-uom.duckdns.org
+            - LLDAP_SMTP_OPTIONS__PORT=443
+            - LLDAP_SMTP_OPTIONS__SMTP_ENCRYPTION=TLS
+            - LLDAP_SMTP_OPTIONS__FROM=Digital Materials CDT HPC Training server <no-reply@manchester.ac.uk>
+            - LLDAP_HTTP_URL=https://hpc-training.digitalmaterials-cdt.ac.uk:8443
+        labels:
+          - "traefik.enable=true"
+          - "traefik.http.routers.lldap.rule=Host(`hpc-training.digitalmaterials-cdt.ac.uk`)"
+          - "traefik.http.routers.lldap.entrypoints=websecure-auth"
+          - "traefik.docker.network=traefik"
+        networks:
+          - default
+          - traefik
+
+networks:
+  traefik:
+    external: true
