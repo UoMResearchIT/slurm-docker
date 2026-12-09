@@ -38,6 +38,8 @@ services:
       hostname: slurm
       build:
         target: slurm
+      depends_on:
+        - compute01
     compute01:
       <<: *common
       hostname: compute01
