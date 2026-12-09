@@ -24,6 +24,7 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 COPY etc/slurm.conf /etc/slurm-llnl/
+COPY etc/profile_slurm.sh /etc/profile.d/profile_slurm.sh
 COPY etc/sssd.conf /etc/sssd/sssd.conf
 COPY etc/defaults_sssd /etc/default/sssd
 COPY examples /usr/share/slurm-examples

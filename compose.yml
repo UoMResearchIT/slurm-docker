@@ -11,6 +11,7 @@ x-common: &common
       - hostkeys:/etc/ssh/keys
       - software:/cluster/software
       - ./etc/spack/profile_spack_modules.sh:/etc/profile.d/spack-modules.sh
+      - ./etc/profile_slurm.sh:/etc/profile.d/profile_slurm.sh
       - ./test:/opt/test
       - ./bin/docker-entrypoint-common.sh:/docker-entrypoint-common.sh
       - ./bin/docker-entrypoint-login.sh:/docker-entrypoint-login.sh
