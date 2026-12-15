@@ -3,8 +3,9 @@ x-common: &common
   platform: linux/amd64      
   volumes:
       - clusterscratch:/scratch
-      - ./etc/slurm.conf:/etc/slurm-llnl/slurm.conf
-      - slurmnodeconfig:/etc/slurm-llnl/nodes
+      - ./etc/slurm.conf:/etc/slurm/slurm.conf
+      - ./etc/cgroup.conf:/etc/slurm/cgroup.conf
+      - slurmnodeconfig:/etc/slurm/nodes
 #            - ./etc/sssd.conf:/etc/sssd/sssd.conf
       - clusterhome:/home
       - ./etc/sshd_sssd.conf:/etc/ssh/sshd_config.d/sssd.conf
@@ -18,7 +19,8 @@ x-common: &common
       - ./bin/docker-entrypoint-slurm.sh:/docker-entrypoint-slurm.sh
       - ./bin/docker-entrypoint-compute.sh:/docker-entrypoint-compute.sh
       - clusterstate:/state
-      - slurmlog:/var/log/slurm-llnl
+      - clusterdb:/var/lib/mysql
+      - slurmlog:/var/log/slurm
       - webcontent:/var/www/html
   restart: unless-stopped
   depends_on:
@@ -111,6 +113,7 @@ volumes:
     clusterstate:
     clusterscratch:
     clusterhome:
+    clusterdb:
     hostkeys:
     lldap_data:
     software:

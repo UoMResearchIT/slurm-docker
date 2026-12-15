@@ -2,4 +2,4 @@
 # This is only used for /etc/init.d/sssd
 
 # Additional options that are passed to the Daemon.
-DAEMON_OPTS="-D -f -d 0x0670"
+DAEMON_OPTS="-D --logger=files -d 0x0670"

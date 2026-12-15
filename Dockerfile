@@ -1,4 +1,4 @@
-FROM ubuntu:20.04 AS base
+FROM ubuntu:24.04 AS base
 
 ARG DEBIAN_FRONTEND=noninteractive
 
@@ -23,7 +23,7 @@ RUN apt-get update && apt-get install -y \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-COPY etc/slurm.conf /etc/slurm-llnl/
+COPY etc/slurm.conf /etc/slurm/
 COPY etc/profile_slurm.sh /etc/profile.d/profile_slurm.sh
 COPY etc/sssd.conf /etc/sssd/sssd.conf
 COPY etc/defaults_sssd /etc/default/sssd
@@ -43,6 +43,8 @@ RUN chown user:user /scratch/user
 RUN ln -fs /usr/share/zoneinfo/Europe/London /etc/localtime
 
 FROM base AS compute
+COPY etc/cgroup.conf /etc/slurm/cgroup.conf
+
 RUN apt-get update && apt-get install -y \
     slurmd \
     && rm -rf /var/lib/apt/lists/*
@@ -60,8 +62,18 @@ CMD ["/docker-entrypoint-login.sh"]
 FROM base AS slurm
 RUN apt-get update && apt-get install -y \
     slurmctld \
+    slurmdbd \
+    mariadb-server \
+    mariadb-client \
     && rm -rf /var/lib/apt/lists/*
+
+COPY etc/slurmdbd.conf /etc/slurm/slurmdbd.conf
+RUN chmod 600 /etc/slurm/slurmdbd.conf
+RUN chown slurm:slurm /etc/slurm/slurmdbd.conf
+
 RUN mkdir /state
 RUN chown slurm:slurm /state
+
+RUN if [ ! -r /var/lib/mysql/mysql ]; then mysql_install_db --user=mysql --ldata=/var/lib/mysql/; fi
 
 CMD ["/docker-entrypoint-slurm.sh"]
